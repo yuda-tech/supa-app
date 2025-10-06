@@ -26,7 +26,7 @@ export async function login(formData: FormData): Promise<void> {
   if (error) {
      const msg = error.message || "Sign-in failed";
     const qs = new URLSearchParams({ error: msg});
-    redirect(`/login?${qs.toString()}`); // <-- send the message back to the page
+    redirect(`/auth/login?${qs.toString()}`); // <-- send the message back to the page
   }
   revalidatePath('/', 'layout')
   redirect('/overview')
@@ -41,13 +41,14 @@ export async function signup(formData: FormData): Promise<void> {
 
   const pwError = validatePassword(password, confirm);
   if (pwError) {
-    redirect(`/login?${new URLSearchParams({ error: pwError, mode: "signup" })}`);
+    redirect(`/auth/login?${new URLSearchParams({ error: pwError, mode: "signup" })}`);
   }
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
+
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/welcome` } });
 
   if (error) {
-    redirect(`/login?${new URLSearchParams({ error: error.message, mode: "signup" })}`);
+    redirect(`/auth/login?${new URLSearchParams({ error: error.message, mode: "signup" })}`);
   }
 
   if (data?.user) {

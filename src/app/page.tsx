@@ -7,7 +7,7 @@ export default async function Home() {
 
   const { data, error } = await supabase.auth.getUser();
   console.log("error", error, data);
-  if (error || !data?.user) redirect("/login");
+  if (error || !data?.user) redirect("/auth/login");
 
   const { data: profile } = await supabase
     .from("profiles")

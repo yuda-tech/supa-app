@@ -7,7 +7,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,11 +25,11 @@ export const UserEditDialog: React.FC<{
   // const supabase = await createClient();
   const [formData, setFormData] = useState<User>({
     id: auth.id,
-    firstName: auth.firstName,
-    lastName: auth.lastName,
+    first_name: auth.first_name,
+    last_name: auth.last_name,
     email: auth.email,
     roles: auth.roles,
-    updatedAt: auth.updatedAt,
+    updated_at: auth.updated_at,
   });
 
   // const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -40,8 +39,8 @@ export const UserEditDialog: React.FC<{
 
     updateUser({
       id: auth.id,
-      firstName: formData.firstName,
-      lastName: formData.lastName,
+      first_name: formData.first_name,
+      last_name: formData.last_name,
       email: formData.email,
       phone: formData.phone,
       roles: formData.roles, // only admins can set; others omit
@@ -70,9 +69,9 @@ export const UserEditDialog: React.FC<{
             <Label htmlFor="edit-name">First Name</Label>
             <Input
               id="edit-name"
-              value={formData.firstName || ""}
+              value={formData.first_name || ""}
               onChange={(e) =>
-                setFormData({ ...formData, firstName: e.target.value })
+                setFormData({ ...formData, first_name: e.target.value })
               }
               placeholder="Enter full name"
             />
@@ -81,9 +80,9 @@ export const UserEditDialog: React.FC<{
             <Label htmlFor="edit-name">Last Name</Label>
             <Input
               id="edit-name"
-              value={formData.lastName || ""}
+              value={formData.last_name || ""}
               onChange={(e) =>
-                setFormData({ ...formData, lastName: e.target.value })
+                setFormData({ ...formData, last_name: e.target.value })
               }
               placeholder="Enter full name"
             />

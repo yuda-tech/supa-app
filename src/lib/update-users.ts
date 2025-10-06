@@ -5,9 +5,9 @@ import { createClient } from "@/utils/supabase/server";
 
 export type UpdateUserPayload = {
   id: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  userName?: string | null;   // if you keep it
+  first_name?: string | null;
+  last_name?: string | null;
+  user_name?: string | null;   // if you keep it
   email?: string | null;
   phone?: string | null;
   roles?: string[] | null;    // admin can set; omit otherwise
@@ -19,12 +19,12 @@ export async function updateUser(u: UpdateUserPayload) {
   const { data, error } = await supabase
   .from('profiles')
   .update({
-      first_name: u.firstName ?? null,
-      last_name:  u.lastName  ?? null,
-      user_name:  u.userName  ?? null,
-      email:      u.email     ?? null,
-      phone_number:      u.phone     ?? null,
-      roles:      u.roles     ?? null,
+      first_name: u.first_name ?? null,
+      last_name:  u.last_name ?? null,
+      user_name:  u.user_name ?? null,
+      email:      u.email    ?? null,
+      phone_number:      u.phone ?? null,
+      roles:      u.roles    ?? null,
     })
   .eq('id', u.id)
   .select()

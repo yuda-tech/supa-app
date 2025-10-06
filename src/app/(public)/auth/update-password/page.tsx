@@ -63,7 +63,7 @@ export default async function UpdatePasswordPage({
             {!hasSession && (
               <p className="text-xs text-muted-foreground mt-2">
                 No recovery session detected. Go to{" "}
-                <a className="underline" href="/forgot-password">
+                <a className="underline" href="/auth/forgot-password">
                   Forgot password
                 </a>{" "}
                 and use the link we email you.

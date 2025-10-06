@@ -3,39 +3,48 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "../../../components/navbar";
+import { User as UserProps } from "../../../lib/types";
+import { getProfile } from "../overview/action";
+import UserDashboard from "../../../components/user/dashboard";
 
 export default async function OverviewPage() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
+  // const dataSource = process.env.NEXT_PUBLIC_DATA_SOURCE;
+  // const supabase = await createClient();
+  // const { data, error } = await supabase.auth.getUser();
 
-  if (error || !data?.user) redirect("/login");
+  // if (error || !data?.user) redirect("/auth/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("id, first_name, last_name, email, phone_number, roles, updated_at")
-    .eq("id", data.user.id)
-    .single();
+  // if (dataSource === "fixtures") {
+  // } else {
+  // }
 
-  console.log("profile", data);
+  // const { data: profile } = await supabase
+  //   .from("profiles")
+  //   .select("id, first_name, last_name, email, phone_number, roles, updated_at")
+  //   .eq("id", data.user.id)
+  //   .single();
+
+  const { profile } = await getProfile();
 
   const roles = Array.isArray(profile?.roles) ? profile!.roles : [];
 
-  if (!profile) redirect("/login");
-  // if (roles.includes("admin")) redirect("/admin");
+  if (!profile) redirect("/auth/login");
+  if (roles.includes("admin")) redirect("/admin");
 
   const user = {
     id: profile.id,
-    firstName: profile.first_name,
-    lastName: profile.last_name,
+    first_name: profile.first_name,
+    last_name: profile.last_name,
     email: profile.email,
     phone: profile.phone_number,
     roles: profile.roles,
-    updatedAt: profile.updated_at,
+    updated_at: profile.updated_at,
   };
 
   return (
     <main className="p-6 space-y-6">
-      <Navbar auth={{ authUser: user }} />
+      {/* <Navbar auth={{ authUser: user }} /> */}
+      <UserDashboard />
     </main>
   );
 }

@@ -30,5 +30,5 @@ export async function updatePassword(formData: FormData) {
     redirect(`/auth/update-password?${new URLSearchParams({ error: error.message })}`);
   }
 
-  redirect(`/login?${new URLSearchParams({ info: "Password updated. Please sign in." })}`);
+  redirect(`/auth/login?${new URLSearchParams({ info: "Password updated. Please sign in." })}`);
 }

@@ -54,8 +54,8 @@ const [profilesRes] =
 
     return {
       id: u.id,
-      lastName: p?.last_name,
-      firstName: p?.first_name,
+      last_name: p?.last_name,
+      first_name: p?.first_name,
       email: p?.email ?? p?.user_name ?? null,
       roles: Array.isArray(p?.roles) ? p!.roles : [],
       phone: p?.phone_number,
