@@ -9,7 +9,7 @@ export async function sendReset(formData: FormData) {
 
   const email = String(formData.get("email") ?? "").trim();
   if (!email) {
-    redirect(`/forgot-password?${new URLSearchParams({ error: "Email is required" })}`);
+    redirect(`/auth/forgot-password?${new URLSearchParams({ error: "Email is required" })}`);
   }
 
   // Build absolute redirect URL for the recovery link to land on
@@ -20,11 +20,11 @@ export async function sendReset(formData: FormData) {
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
   if (error) {
-    redirect(`/forgot-password?${new URLSearchParams({ error: error.message })}`);
+    redirect(`/auth/forgot-password?${new URLSearchParams({ error: error.message })}`);
   }
 
   redirect(
-    `/forgot-password?${new URLSearchParams({
+    `/auth/forgot-password?${new URLSearchParams({
       info: "Check your email for a password reset link.",
     })}`
   );

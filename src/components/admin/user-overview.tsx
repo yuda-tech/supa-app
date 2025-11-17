@@ -6,8 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -59,28 +57,28 @@ export function UserOverview({ initUsers, authUser }: UserOverviewProps) {
   const [editingUser] = useState<User | null>(null);
   const [formData, setFormData] = useState<User>({
     id: "",
-    firstName: "",
-    lastName: "",
+    first_name: "",
+    last_name: "",
     email: "",
     roles: [],
-    updatedAt: "",
+    updated_at: "",
   });
 
   const filteredUsers = users.filter(
     (user) =>
-      user.firstName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.lastName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.first_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.last_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       user.email?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const openEditDialog = (user: User) => {
     setFormData({
       id: user.id,
-      firstName: user.firstName,
-      lastName: user.lastName,
+      first_name: user.first_name,
+      last_name: user.last_name,
       email: user.email,
       roles: user.roles,
-      updatedAt: user.updatedAt,
+      updated_at: user.updated_at,
     });
     setIsEditDialogOpen(true);
   };
@@ -140,7 +138,7 @@ export function UserOverview({ initUsers, authUser }: UserOverviewProps) {
                 {filteredUsers.map((user) => (
                   <TableRow key={user.id}>
                     <TableCell className="font-medium">
-                      {`${user.lastName} ${user.firstName}`}
+                      {`${user.last_name} ${user.first_name}`}
                     </TableCell>
                     <TableCell>
                       {user.roles.map((role) => (
@@ -177,7 +175,7 @@ export function UserOverview({ initUsers, authUser }: UserOverviewProps) {
                               <AlertDialogDescription>
                                 This action cannot be undone. This will
                                 permanently delete the user account for{" "}
-                                {user.firstName}.
+                                {user.first_name}.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             {/* <AlertDialogFooter>

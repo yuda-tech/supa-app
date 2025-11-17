@@ -13,8 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
-import type { User as UserProps, ProfileProps } from "../lib/types";
+import type { User as UserProps } from "../lib/types";
 import { useState } from "react";
 import { UserEditDialog } from "./user-edit-dialog";
 
@@ -99,7 +98,7 @@ export function Navbar({ auth }: Props) {
                     console.error("Logout failed:", await res.text());
                     return;
                   }
-                  router.replace("/login");
+                  router.replace("/auth/login");
                 }}
               >
                 <LogOut className="mr-2 h-4 w-4" />

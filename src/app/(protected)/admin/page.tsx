@@ -11,7 +11,7 @@ export default async function Home() {
   const supabase = await createClient();
   const { data: auth, error } = await supabase.auth.getUser();
 
-  if (error || !auth?.user) redirect("/login");
+  if (error || !auth?.user) redirect("/auth/login");
 
   const h = await headers();
   const proto = h.get("x-forwarded-proto") ?? "http";
@@ -23,7 +23,7 @@ export default async function Home() {
     cache: "no-store",
   });
 
-  if (res.status === 401) redirect("/login");
+  if (res.status === 401) redirect("/auth/login");
   if (res.status === 403) redirect("/dashboard");
   if (!res.ok) throw new Error(await res.text());
 

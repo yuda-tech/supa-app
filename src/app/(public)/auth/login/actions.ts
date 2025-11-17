@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/utils/supabase/server'
+import { createServerActionClient } from '@/utils/supabase/server-action'
 
 
 function validatePassword(pw: string, confirm: string): string | null {
@@ -17,17 +17,20 @@ function validatePassword(pw: string, confirm: string): string | null {
 
 
 export async function login(formData: FormData): Promise<void> {
-  const supabase = await createClient();
+  const supabase = await createServerActionClient();
   const data = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   }
+  console.log('Attempting login for:', data.email);
   const { error } = await supabase.auth.signInWithPassword(data)
   if (error) {
+     console.error('Login error:', error);
      const msg = error.message || "Sign-in failed";
     const qs = new URLSearchParams({ error: msg});
-    redirect(`/login?${qs.toString()}`); // <-- send the message back to the page
+    redirect(`/auth/login?${qs.toString()}`); // <-- send the message back to the page
   }
+  console.log('Login successful for:', data.email);
   revalidatePath('/', 'layout')
   redirect('/overview')
 
@@ -41,13 +44,14 @@ export async function signup(formData: FormData): Promise<void> {
 
   const pwError = validatePassword(password, confirm);
   if (pwError) {
-    redirect(`/login?${new URLSearchParams({ error: pwError, mode: "signup" })}`);
+    redirect(`/auth/login?${new URLSearchParams({ error: pwError, mode: "signup" })}`);
   }
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
+  const supabase = await createServerActionClient();
+
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/welcome` } });
 
   if (error) {
-    redirect(`/login?${new URLSearchParams({ error: error.message, mode: "signup" })}`);
+    redirect(`/auth/login?${new URLSearchParams({ error: error.message, mode: "signup" })}`);
   }
 
   if (data?.user) {

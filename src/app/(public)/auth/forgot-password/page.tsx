@@ -53,7 +53,7 @@ export default async function ForgotPasswordPage({
 
             <div className="text-center">
               <Link
-                href="/login"
+                href="/auth/login"
                 className="text-sm text-secondary hover:text-secondary/80 underline"
               >
                 Back to Sign In

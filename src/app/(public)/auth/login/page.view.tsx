@@ -105,7 +105,7 @@ export default function LoginView({
                 <div className="mt-8 text-center space-y-2">
                   {!isSignUp && (
                     <Link
-                      href="/forgot-password"
+                      href="/auth/forgot-password"
                       className="text-primary/80 text-sm hover:text-primary/60 underline"
                     >
                       Forgot your password?

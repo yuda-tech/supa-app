@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "id": "12345",
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@example.com",
+    "address": "123 Main St",
+    "zip": "12345",
+    "city": "Anytown",
+    "country": "USA",
+    "phone_number": "+1 555 123 4567",
+    "roles": ["user"],
+    "updated_at": "2025-10-05T12:00:00Z"
+  },
+  "children": [
+    {
+      "id": "c1",
+      "firstname": "Alice",
+      "lastname": "Doe",
+      "birthdate": "2015-05-10",
+      "gender": "Female"
+    },
+    {
+      "id": "c2",
+      "firstname": "Bob",
+      "lastname": "Doe",
+      "birthdate": "2018-09-21",
+      "gender": "Male"
+    }
+  ]
+}
