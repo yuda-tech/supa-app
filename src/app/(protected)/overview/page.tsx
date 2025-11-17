@@ -35,8 +35,12 @@ export default async function OverviewPage() {
     id: profile.id,
     first_name: profile.first_name,
     last_name: profile.last_name,
+    address: profile.address,
+    zip: profile.zip,
+    city: profile.city,
+    country: profile.country,
     email: profile.email,
-    phone: profile.phone_number,
+    phone: profile.phone,
     roles: profile.roles,
     updated_at: profile.updated_at,
   };
@@ -44,7 +48,7 @@ export default async function OverviewPage() {
   return (
     <main className="p-6 space-y-6">
       {/* <Navbar auth={{ authUser: user }} /> */}
-      <UserDashboard />
+      <UserDashboard auth={{ authUser: user }} />
     </main>
   );
 }

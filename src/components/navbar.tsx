@@ -98,7 +98,7 @@ export function Navbar({ auth }: Props) {
                     console.error("Logout failed:", await res.text());
                     return;
                   }
-                  router.replace("/login");
+                  router.replace("/auth/login");
                 }}
               >
                 <LogOut className="mr-2 h-4 w-4" />

@@ -106,7 +106,10 @@ const WelcomePage = ({ user }: WelcomeClientProps) => {
                 To see this page in action, sign up for an account and click the
                 verification link in the email preview.
               </p>
-              <Button onClick={() => router.push("/login")} className="w-full">
+              <Button
+                onClick={() => router.push("/auth/login")}
+                className="w-full"
+              >
                 Go to Sign In
               </Button>
             </div>

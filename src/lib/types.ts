@@ -5,6 +5,10 @@ export interface User {
   id: string;
   last_name: string;
   first_name: string;
+  address: string;
+  zip: string;
+  city: string;
+  country: string;
   email: string;
   roles: Role[];
   phone?: string;

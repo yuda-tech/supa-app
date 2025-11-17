@@ -10,10 +10,14 @@ type Body = Partial<{
   last_name:  string | null;
   email:      string | null;
   phone:      string | null;
+  address:    string | null;
+  zip:        string | null;
+  city:       string | null;
+  country:    string | null;  
   roles:      string[] | null; // will be ignored unless admin
 }>;
 
-// NOTE: await params in Next 15
+
 export async function PATCH(
   req: Request,
   ctx: { params: Promise<{ id: string }> }
@@ -36,6 +40,10 @@ export async function PATCH(
   if ("last_name"  in body) profileUpdate.last_name  = body.last_name;
   if ("email"      in body) profileUpdate.email      = body.email;
   if ("phone"      in body) profileUpdate.phone      = body.phone;
+  if ('address'   in body) profileUpdate.address    = body.address;
+  if ('zip'       in body) profileUpdate.zip        = body.zip;
+  if ('city'      in body) profileUpdate.city       = body.city;
+  if ('country'   in body) profileUpdate.country    = body.country;
 
   // roles allowed only for admin (silently ignore for non-admin)
   const rolesUpdate = isAdmin ? body.roles : undefined;
